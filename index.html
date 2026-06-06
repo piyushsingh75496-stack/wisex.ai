@@ -1,0 +1,743 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head></head><body class="selection:bg-white selection:text-black">
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>WiseX AI | Premium Enterprise Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c4c7c8",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-container": "#201f1f",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "surface": "#131313",
+                        "on-tertiary-container": "#656464",
+                        "outline": "#8e9192",
+                        "on-primary-fixed-variant": "#454747",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#313030",
+                        "on-error": "#690005",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary": "#2d3134",
+                        "primary": "#ffffff",
+                        "on-secondary-container": "#b6b8bc",
+                        "background": "#131313",
+                        "secondary-container": "#46494d",
+                        "on-primary": "#2f3131",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "secondary-fixed-dim": "#c4c7ca",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#e0e2e6",
+                        "surface-tint": "#c6c6c7",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "on-primary-container": "#636565",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#5d5f5f",
+                        "error-container": "#93000a",
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed": "#191c1f",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "primary-container": "#e2e2e2",
+                        "tertiary-container": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-bright": "#3a3939",
+                        "tertiary-fixed": "#e5e2e1",
+                        "secondary": "#c4c7ca",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "outline-variant": "#444748",
+                        "on-background": "#e5e2e1",
+                        "silver": "#c0c0c0",
+                        "silver-dark": "#707070"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .silver-gradient {
+            background: linear-gradient(90deg, #ffffff 0%, #a1a1a1 50%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: silver-shine 8s linear infinite;
+        }
+
+        .x-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1a1 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes silver-shine {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .btn-silver {
+            background: #ffffff;
+            color: #050505;
+            transition: all 0.3s ease;
+        }
+        .btn-silver:hover {
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-particle {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: -1;
+            animation: float-particle var(--duration) linear infinite;
+        }
+        @keyframes float-particle {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+
+        .moving-line {
+            stroke-dasharray: 8, 12;
+            animation: dash 2s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -20; }
+        }
+
+        /* Marquee Styles */
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 2rem;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: rgba(255,255,255,0.1);
+            height: 4px;
+            border-radius: 2px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .metallic-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .founder-mask {
+            mask-image: linear-gradient(to top, transparent 5%, black 40%),
+                        linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+            mask-composite: intersect;
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+
+        .node-pulse {
+            animation: node-glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes node-glow {
+            from { box-shadow: 0 0 5px rgba(255,255,255,0.2); transform: scale(1); }
+            to { box-shadow: 0 0 20px rgba(255,255,255,0.5); transform: scale(1.1); }
+        }
+        
+        .workflow-line {
+            stroke-dasharray: 4, 4;
+            animation: flow 1s linear infinite;
+        }
+        @keyframes flow {
+            to { stroke-dashoffset: -8; }
+        }
+
+        .custom-input:focus {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<div id="particles"><div class="floating-particle" style="width: 0.777118px; height: 0.777118px; left: 87.6572vw; --duration: 32.13124813619568s; animation-delay: 7.53285s;"></div><div class="floating-particle" style="width: 1.41136px; height: 1.41136px; left: 12.5581vw; --duration: 16.49780351829811s; animation-delay: 8.41247s;"></div><div class="floating-particle" style="width: 1.46822px; height: 1.46822px; left: 73.0976vw; --duration: 21.89338879945074s; animation-delay: 9.33237s;"></div><div class="floating-particle" style="width: 0.679228px; height: 0.679228px; left: 51.8636vw; --duration: 32.55450582247512s; animation-delay: 8.83599s;"></div><div class="floating-particle" style="width: 1.73417px; height: 1.73417px; left: 28.3894vw; --duration: 22.867687458698054s; animation-delay: 6.59406s;"></div><div class="floating-particle" style="width: 0.902563px; height: 0.902563px; left: 4.67482vw; --duration: 20.988593144269096s; animation-delay: 0.32951s;"></div><div class="floating-particle" style="width: 1.2892px; height: 1.2892px; left: 40.0486vw; --duration: 18.25255470492927s; animation-delay: 4.52672s;"></div><div class="floating-particle" style="width: 1.90938px; height: 1.90938px; left: 58.4883vw; --duration: 35.8165736865123s; animation-delay: 0.808886s;"></div><div class="floating-particle" style="width: 1.68325px; height: 1.68325px; left: 55.152vw; --duration: 39.833785688077946s; animation-delay: 6.48064s;"></div><div class="floating-particle" style="width: 0.855788px; height: 0.855788px; left: 2.63003vw; --duration: 37.83655069429484s; animation-delay: 3.97528s;"></div><div class="floating-particle" style="width: 0.629676px; height: 0.629676px; left: 62.2586vw; --duration: 25.416853024632424s; animation-delay: 7.27413s;"></div><div class="floating-particle" style="width: 1.21323px; height: 1.21323px; left: 95.3988vw; --duration: 20.403656275610263s; animation-delay: 2.81469s;"></div><div class="floating-particle" style="width: 1.17353px; height: 1.17353px; left: 51.706vw; --duration: 26.69796187158485s; animation-delay: 9.09719s;"></div><div class="floating-particle" style="width: 1.25201px; height: 1.25201px; left: 87.6178vw; --duration: 35.22313048512886s; animation-delay: 5.80514s;"></div><div class="floating-particle" style="width: 1.06128px; height: 1.06128px; left: 6.6888vw; --duration: 24.234548141591233s; animation-delay: 6.67344s;"></div><div class="floating-particle" style="width: 1.6009px; height: 1.6009px; left: 90.6472vw; --duration: 25.756527608001775s; animation-delay: 3.80662s;"></div><div class="floating-particle" style="width: 1.85388px; height: 1.85388px; left: 89.6979vw; --duration: 16.364603086708932s; animation-delay: 1.23536s;"></div><div class="floating-particle" style="width: 1.85719px; height: 1.85719px; left: 48.2267vw; --duration: 16.574193089932578s; animation-delay: 9.85753s;"></div><div class="floating-particle" style="width: 1.33808px; height: 1.33808px; left: 5.42709vw; --duration: 31.674208592583426s; animation-delay: 5.21322s;"></div><div class="floating-particle" style="width: 1.49614px; height: 1.49614px; left: 25.283vw; --duration: 20.995024271574927s; animation-delay: 0.547943s;"></div><div class="floating-particle" style="width: 0.514204px; height: 0.514204px; left: 9.50712vw; --duration: 18.060844626546952s; animation-delay: 4.73109s;"></div><div class="floating-particle" style="width: 1.80383px; height: 1.80383px; left: 42.1376vw; --duration: 36.1994867336494s; animation-delay: 0.223045s;"></div><div class="floating-particle" style="width: 0.989165px; height: 0.989165px; left: 2.34629vw; --duration: 25.279477914390572s; animation-delay: 8.1399s;"></div><div class="floating-particle" style="width: 1.40537px; height: 1.40537px; left: 65.6966vw; --duration: 34.70586408437765s; animation-delay: 8.18118s;"></div><div class="floating-particle" style="width: 1.795px; height: 1.795px; left: 57.599vw; --duration: 39.854718801293316s; animation-delay: 8.25515s;"></div><div class="floating-particle" style="width: 1.68501px; height: 1.68501px; left: 43.3134vw; --duration: 25.531825511249146s; animation-delay: 4.62095s;"></div><div class="floating-particle" style="width: 1.17441px; height: 1.17441px; left: 77.8746vw; --duration: 30.435979395366502s; animation-delay: 4.61496s;"></div><div class="floating-particle" style="width: 1.0147px; height: 1.0147px; left: 53.8641vw; --duration: 21.724771961293765s; animation-delay: 6.3253s;"></div><div class="floating-particle" style="width: 1.2032px; height: 1.2032px; left: 63.1981vw; --duration: 33.625878274015975s; animation-delay: 5.18295s;"></div><div class="floating-particle" style="width: 1.02313px; height: 1.02313px; left: 80.096vw; --duration: 39.238939623734055s; animation-delay: 9.97463s;"></div><div class="floating-particle" style="width: 0.676795px; height: 0.676795px; left: 49.7791vw; --duration: 35.947350803057006s; animation-delay: 5.54833s;"></div><div class="floating-particle" style="width: 1.27093px; height: 1.27093px; left: 71.7861vw; --duration: 22.52757776761794s; animation-delay: 9.35361s;"></div><div class="floating-particle" style="width: 0.981599px; height: 0.981599px; left: 94.4102vw; --duration: 26.38854421873195s; animation-delay: 4.37798s;"></div><div class="floating-particle" style="width: 1.3115px; height: 1.3115px; left: 39.3658vw; --duration: 34.14802135778065s; animation-delay: 4.04351s;"></div><div class="floating-particle" style="width: 1.61243px; height: 1.61243px; left: 73.8975vw; --duration: 28.088683873701942s; animation-delay: 0.256822s;"></div><div class="floating-particle" style="width: 1.21896px; height: 1.21896px; left: 24.1646vw; --duration: 29.270774100758892s; animation-delay: 2.79871s;"></div><div class="floating-particle" style="width: 1.85423px; height: 1.85423px; left: 21.5625vw; --duration: 33.382443533057554s; animation-delay: 7.56223s;"></div><div class="floating-particle" style="width: 1.93931px; height: 1.93931px; left: 92.1535vw; --duration: 24.679074443938923s; animation-delay: 5.30933s;"></div><div class="floating-particle" style="width: 1.06539px; height: 1.06539px; left: 84.7604vw; --duration: 32.02608514890956s; animation-delay: 8.29736s;"></div><div class="floating-particle" style="width: 1.06133px; height: 1.06133px; left: 84.8599vw; --duration: 38.275582225936816s; animation-delay: 9.33954s;"></div></div>
+<!-- Navigation -->
+<header class="fixed top-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-white/5">
+<div class="flex justify-between items-center px-margin-desktop py-5 max-w-container-max mx-auto">
+<div class="flex items-center gap-3 group cursor-pointer">
+<div class="w-10 h-10 relative overflow-hidden rounded-full">
+<img alt="WiseX AI Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTWBPvkLxnRYR09kjuoq3wnnhPhraUTni4t7jjbcleHvwRPAi5RPi6K5p4eHuVQAhsLZac4OTFY7dF50P7wtO3BHXEKxFm29tN1DDq08zP5KKp5pxD_E1nndiqmLdhsVVnr_FyzQUCegH4n_46vqqfmLfufAkMNnHy5zZR5vYlYcHhcUW8Xnzne1MEbKmuE-kgxe9UwVV97YlO6y_Iu106g96EmLnbQqTP0jcq6PiTJk1WpEwi_6PawtLQpMdaSvbzUanMNAsu8Gr">
+</div>
+<span class="font-display text-xl font-bold tracking-tight text-primary">Wise<span class="text-2xl x-gradient">X</span> AI</span>
+</div>
+<nav class="hidden md:flex items-center gap-10 font-body text-[13px] font-medium uppercase tracking-widest">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#solutions">Solutions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#calculator">ROI Calculator</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#custom">Custom Build</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="mailto:contact.piyush.ai@gmail.com">Contact</a>
+</nav>
+<a class="btn-silver px-6 py-2.5 rounded-full text-[12px] font-bold uppercase tracking-wider" href="https://calendly.com/contactpiyushsingh/free-ai-audit-meeting" target="_blank">
+            Book Free AI Audit
+        </a>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="pt-48 pb-24 px-margin-desktop max-w-container-max mx-auto scroll-reveal visible">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="space-y-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] tracking-[0.2em] uppercase font-bold text-silver">
+<span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                    Autonomous Enterprise Layer
+                </div>
+<h1 class="font-display text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight">
+                    Stop Losing <span class="silver-gradient">Customers</span> While You Sleep
+                </h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-lg leading-relaxed">
+                    Deploy elite AI employees that capture leads, manage pipelines, and protect your revenue 24/7 without human intervention.
+                </p>
+<div class="flex flex-col sm:flex-row gap-5 pt-4">
+<a class="btn-silver px-10 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3" href="https://calendly.com/contactpiyushsingh/free-ai-audit-meeting" target="_blank">
+                        Protect My Revenue
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<button class="glass-panel px-10 py-4 rounded-full font-bold text-lg border-white/10 hover:bg-white/5 transition-all">
+                        See AI System
+                    </button>
+</div>
+</div>
+<!-- Hero Visual Dashboard -->
+<div class="relative group">
+<div class="absolute -inset-10 bg-white/5 blur-[120px] rounded-full opacity-20"></div>
+<div class="glass-panel p-8 rounded-[2.5rem] border border-white/10 relative overflow-hidden">
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</div>
+<div class="glass-panel px-5 py-3 rounded-2xl">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Incoming Lead</p>
+<p class="text-sm font-semibold">"Need pricing for enterprise plan."</p>
+</div>
+</div>
+<div class="ml-12 flex items-center gap-4 relative">
+<div class="absolute -top-12 left-6 w-px h-12">
+<svg class="w-full h-full"><line class="moving-line" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" x1="0" x2="0" y1="0" y2="100%"></line></svg>
+</div>
+<div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="psychology">psychology</span>
+</div>
+<div class="glass-panel px-5 py-3 rounded-2xl border-white/20">
+<p class="text-[9px] font-bold text-silver uppercase tracking-widest animate-pulse">AI Agent Processing...</p>
+<div class="flex gap-4 mt-1">
+<span class="text-[11px] text-on-surface-variant">Intent: <span class="text-white">Sales Inquiry</span></span>
+</div>
+</div>
+</div>
+<div class="ml-24 space-y-3 relative">
+<div class="absolute -top-8 left-5 w-px h-8">
+<svg class="w-full h-full"><line class="moving-line" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" x1="0" x2="0" y1="0" y2="100%"></line></svg>
+</div>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-widest pl-2">System Automation:</p>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-[11px] bg-white/5 px-3 py-1.5 rounded-full border border-white/5 w-fit">
+<span class="material-symbols-outlined text-xs text-white" data-icon="check_circle">check_circle</span> Lead Qualified
+                                </div>
+<div class="flex items-center gap-2 text-[11px] bg-white/5 px-3 py-1.5 rounded-full border border-white/5 w-fit">
+<span class="material-symbols-outlined text-xs text-white" data-icon="check_circle">check_circle</span> CRM Synced
+                                </div>
+<div class="flex items-center gap-2 text-[11px] bg-white/10 px-4 py-2 rounded-full border border-white/20 w-fit text-primary font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="rocket_launch">rocket_launch</span> Demo Scheduled
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Stack Marquee -->
+<section class="py-20 border-y border-white/5 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop mb-12 text-center"><p class="text-[11px] font-bold uppercase tracking-[0.4em] text-on-surface-variant mb-4">Connects With The Tools Your Business Already Uses</p><h3 class="text-2xl md:text-3xl font-display font-semibold text-white max-w-2xl mx-auto">WiseX AI integrates your everyday apps into intelligent automated workflows.</h3></div>
+<div class="marquee relative group overflow-hidden py-10"><div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div><div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div><div class="marquee-content flex gap-8 whitespace-nowrap"><div class="flex gap-8 shrink-0"><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="Gmail" class="h-10 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ50BA0U0h2bBcFqEXmHcsJAx81YXUmy6Pz_TqOLXPsLAGVf6KSFW-J2oVyVvkSg2t2PE1QTvUCKg_vd05SeJEHj_1kpTuqXKqhuARbq79_-080I2hRR9ZsvWijYmOgBql4bSCQ7NmmWqJT4AVIkFhBwX-DAfax7z1I9vJv_mIOPPA0rGgtnTmIiNEOCsGsFPnxgoTfdQZ4EUGra1b1fLbwaAdmFfCxAYR1DzB2NjyN12Hthibay9bu-qntlDkMLcFjwiZfjaS3u6-"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="WhatsApp" class="h-12 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc9gXtf296aPAjk2I3H4Rdo2DaK4pSfs5lsjO6YPqfri4XPflvgDK2diGwtXvAcHMxsM6SXHiboBH1VtUdes5FWQ8F2LcrFmbttS5bU_EOq6r6zpgoxT6ntxt94tA9LTQsYzb7lAw2VAdlZuSeW1SM996AiGq-mDAoCw9uu-S659TL6fYxJzWKFHhp9zOxAMeTZYBjqhT67C7M6I_zVZ6_VZoe6jz0Pi0zlUTyo33z0mtLjNWLBQL-uZin1BiB9Wkly5hhAMMSW7va"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="Airtable" class="h-8 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNI-0-K2FgXAZQgTY3rW26mDBYe2AsdecFgqTbuhexT0kbn2baSwY6p7NKWzrrYGJ38icYRGmtHf3GNNwAkb9Xl6tuxKAHky4y93ekeFaKch68xoieWMwC0HLxFs8Y7ukHntV2JvmtyayXsIxMSskz3BILJ7Se3KVTOTgFZ5AIUk4t_DYNbg68bcFPWFOOFO1fJtqWdd_E1SL8_4ICja87W75QKQ3kzsGmvCwBv4mhbDwuIMJ8Tv2KbKNfJ5QhlljClOYPB80JDACU"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="HubSpot" class="h-8 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4hipyC2GntCKMvE85a1KhGYrZv6QjmssKBnDLTkiSrt_XggGeWv6BFEig1oy7U_CkRfBYXvIqEYtjet3qBGgCnYKBNYZ0xjE6y9kcz9c3k97kwiqNJhaXPeBh0DHKF7ZLFN66zFHHqIIbX5u0T1TgtLMcSc3pCtbthOvllbHtYDgmneoAO98QdBUNubNwexNxXxVmz4w_tmg9vVosCNp2PTG4FBKvTTbNdiSdjSmpWzXN-VZ6NTeGIugA0woi3tWYLQ8bmjGA3LQY"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="n8n" class="h-10 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4NqToSbYAmPxu2PRLr0D8oi4GDcnQ0XPMeB0bY-8CIydZfoXInr6MyTmvw4nMnF8fsyDKg3y3C5fkN3eo6scfNhLRPYXLzQub1j3ksq2i7AvbXlnsdCsRV_sWj2xjkNsJqRSlUIsAgCwp6nRBDtvE4gqVSer6jiFY95BrTMKu5ys0naDN6tD9akkMVsqLpwN_2BS6CDpUqjhT1BGwqWTEB8ZnCQJGWui_tVcKsE4GTvTXITn9g7JS9_0JuSQv1lFpZKUuHhn8CmW5"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="Google Sheets" class="h-10 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_2AlqJ_qqXjJIhACEjeY8tZY8xFUu2jt3PV4W-72GZYm2FGzflc39M1fMoVipjsA1Wf2I0_wEJqDqKNWJz4kr_QuX2Van9dxMemwjbsNAbNfDZR_XA3Ku6TeOu2cYqPGwHe_KPMS-fZG9j5qHvLQSsKsgKnkKau72RqVHhB7Nzh6rVxz1LDvCn26Ya1sTypS7x4OfZrWdY_5QmA6SVVh5ExFHLrBk3xjSTNnUx9ivhU0ZaLFplcetmgL_CHLMWosDzZtSMV3JdVYQ"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="Twilio" class="h-10 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClLo_nNH4IpW4ymR4kj72pY7jaWrVv6VhpRKA7WEhpib29-wJi6iqRZ8MihM2yggc2T2x9q2JWId9GCkzp493om5sVUjKoofxPjmYEbFO3WB9NsRVMigSifg0_uBRvwOFK7CcC_ty4EXxa4JM5AjJDMzvOQQiDzeQKuHeDI_j7XNyKKUs_O6PdHIKzsnKCua6BKdHG0eXnEOq2l3XpUDnS2Hucke8_OSmpCTeTd9hr5tV1tEMeDrFI18wm9R7f3YtRwdtrtFlTkse1"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="Slack" class="h-10 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_FtRi9KbqfcVQDdxnNR6xLMT8R9pOl1QZdfzog-kZyttnrSLNaCSUT9KcOkNsMlcKYwiEbU8yVAQNYz5jDGOy5AA0uepq_TPNiw3W8bjMoCeMmCYvNwjIK1Ip9qP94nNwCZ-yOdxmthT8ICG-iXoiF8vzl2QJ53uSC-FzUdNLAh_4GmF3HjIX1_6eBxKl27InED_lo2j_SVKAglrZnZBZbSfXa8olT5bYJIgRc_cn-L6EJnMooleccLq4YQCG3OvLvc5KXg78uB9L"></div><div class="glass-panel h-24 w-48 flex items-center justify-center p-8 rounded-2xl border-white/10 bg-white/5 backdrop-blur-md"><img alt="GoHighLevel" class="h-12 w-auto object-contain mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmi4gvudJGlTtMSHWwLZ8FmXbu8jH3ARtroUwtptBLss86Ny5wnGYUp_pBG11WL7PN0v5Ts1yvh0z60cg0HrVgBDs9Zx3FaK9xm4g-utIg0vIt8UO-iFlj2wEBQj239hgwRWt3VFGLZK3IkZd2qur-P1pgHify0u88QRJKf6Hx9lhkXWm7kCfwjasq9KpUBKUsUFz2v2iQro8Xgqmtw6GK34cv_65b3NCxyRR73IFBkeypv3Pw3ttMRPKcwwf6dLvO_GU2AseI3X90"></div></div></div></div>
+</section>
+<!-- Revenue Leak Calculator -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto scroll-reveal visible" id="calculator">
+<div class="text-center mb-16">
+<h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Calculate Your Hidden <span class="silver-gradient">Revenue Leak</span></h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Every missed conversation has a cost. Discover how much revenue your business might be leaving behind every month.</p>
+</div>
+<div class="glass-panel max-w-5xl mx-auto p-8 md:p-12 rounded-[3rem] border-white/20 relative overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+<div class="space-y-12">
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Missed calls/messages per month</p>
+</div>
+<span class="text-xl font-bold text-white" id="opps-val">500</span>
+</div>
+<input class="w-full h-2 rounded-lg cursor-pointer" id="opps-slider" max="10000" min="10" type="range" value="500">
+<div class="flex justify-between text-[10px] text-on-surface-variant/50 font-medium">
+<span class="">10</span>
+<span class="">5,000</span>
+<span class="">10,000+</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<p class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Average customer value</p>
+</div>
+<span class="text-xl font-bold text-white" id="value-val">$500</span>
+</div>
+<input class="w-full h-2 rounded-lg cursor-pointer" id="value-slider" max="10000" min="50" type="range" value="500">
+<div class="grid grid-cols-3 gap-2 text-[9px] uppercase tracking-tighter text-on-surface-variant/60 font-bold">
+<div class="">Small Services <span class="block text-white/40">$50 - $300</span></div>
+<div class="text-center">Professional <span class="block text-white/40">$500 - $2,000</span></div>
+<div class="text-right">High Value <span class="block text-white/40">$5,000+</span></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center space-y-8 p-10 bg-white/[0.03] rounded-[2.5rem] border border-white/5 relative">
+<div class="text-center space-y-3">
+<p class="text-[11px] font-bold text-silver uppercase tracking-[0.3em]">Potential Monthly Revenue At Risk</p>
+<h3 class="font-display text-5xl lg:text-7xl font-bold tracking-tighter silver-gradient metallic-glow leading-tight" id="leak-total">$250,000</h3>
+<p class="text-xs text-on-surface-variant/70">Potential monthly recovery with WiseX AI implementation.</p>
+</div>
+<a class="btn-silver w-full py-4 rounded-full font-bold text-base flex items-center justify-center gap-2 group" href="https://calendly.com/contactpiyushsingh/free-ai-audit-meeting" target="_blank">
+                        Find My Revenue Leak
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Problem Section -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto scroll-reveal visible">
+    <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">AI Employees Built For Your <span class="silver-gradient">Business Operations</span></h2>
+        <p class="text-on-surface-variant max-w-2xl mx-auto">Automate customer interactions, lead management, and repetitive workflows with custom AI systems.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <!-- Card 1: AI Lead Management -->
+        <div class="glass-panel p-10 rounded-[2.5rem] border-white/10 group hover:border-white/20 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary mb-8">
+                <span class="material-symbols-outlined text-3xl" data-icon="leaderboard">leaderboard</span>
+            </div>
+            <h3 class="text-xl font-bold mb-4">AI Lead Management</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Capture every lead automatically from forms, calls, emails, and messages.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> CRM updates</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Lead organization</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Instant alerts</li>
+            </ul>
+        </div>
+
+        <!-- Card 2: AI Lead Qualification -->
+        <div class="glass-panel p-10 rounded-[2.5rem] border-white/10 group hover:border-white/20 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary mb-8">
+                <span class="material-symbols-outlined text-3xl" data-icon="verified_user">verified_user</span>
+            </div>
+            <h3 class="text-xl font-bold mb-4">AI Lead Qualification</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Identify serious buyers automatically before your team spends time.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Intent analysis</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Lead scoring</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Customer filtering</li>
+            </ul>
+        </div>
+
+        <!-- Card 3: AI Follow-Up Agent -->
+        <div class="glass-panel p-10 rounded-[2.5rem] border-white/10 group hover:border-white/20 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary mb-8">
+                <span class="material-symbols-outlined text-3xl" data-icon="history_edu">history_edu</span>
+            </div>
+            <h3 class="text-xl font-bold mb-4">AI Follow-Up Agent</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Never lose customers because of delayed replies.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Email follow-ups</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> WhatsApp/SMS sequences</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Personalized responses</li>
+            </ul>
+        </div>
+
+        <!-- Card 4: AI Voice & Chat Assistant -->
+        <div class="glass-panel p-10 rounded-[2.5rem] border-white/10 group hover:border-white/20 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary mb-8">
+                <span class="material-symbols-outlined text-3xl" data-icon="headset_mic">headset_mic</span>
+            </div>
+            <h3 class="text-xl font-bold mb-4">AI Voice &amp; Chat Assistant</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Your 24/7 AI employee handling customer conversations.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Customer support</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Appointment booking</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> FAQs handling</li>
+            </ul>
+        </div>
+
+        <!-- Card 5: Workflow Automation -->
+        <div class="glass-panel p-10 rounded-[2.5rem] border-white/10 group hover:border-white/20 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary mb-8">
+                <span class="material-symbols-outlined text-3xl" data-icon="settings_suggest">settings_suggest</span>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Workflow Automation</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Connect your existing apps and remove repetitive manual work.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> n8n workflows</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> CRM automation</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Data syncing</li>
+            </ul>
+        </div>
+
+        <!-- Card 6: Business AI Integration -->
+        <div class="glass-panel p-10 rounded-[2.5rem] border-white/10 group hover:border-white/20 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary mb-8">
+                <span class="material-symbols-outlined text-3xl" data-icon="hub">hub</span>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Business AI Integration</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Custom AI systems designed around your existing operations.</p>
+            <ul class="space-y-3">
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Custom agents</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> API integrations</li>
+                <li class="flex items-center gap-2 text-xs text-white/70 font-medium"><span class="w-1 h-1 bg-silver rounded-full"></span> Internal automation</li>
+            </ul>
+        </div>
+    </div>
+    
+    <p class="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-on-surface-variant/40">
+        Not another AI tool — a custom system built around your business.
+    </p>
+</section>
+<!-- Custom Automation Section -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto scroll-reveal visible" id="custom">
+<div class="glass-panel rounded-[3rem] p-8 lg:p-20 overflow-hidden relative">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-10 z-10">
+<div>
+<h2 class="font-display text-4xl font-bold mb-6">Need An AI System Built <span class="silver-gradient">Specifically</span> For Your Business?</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-xl">
+                        Describe your repetitive tasks, customer problems, or business workflow. We’ll analyze it and design a custom AI automation system around your needs.
+                    </p>
+</div>
+<div class="relative max-w-xl">
+<textarea class="custom-input w-full bg-white/5 border border-white/10 rounded-2xl p-6 text-white placeholder:text-on-surface-variant/40 focus:outline-none transition-all duration-300 resize-none h-40" id="custom-request" placeholder="Example: I want AI to reply to my leads, update CRM, and book appointments automatically..."></textarea>
+<button class="btn-silver w-full mt-6 py-4 rounded-full font-bold text-base flex items-center justify-center gap-2 group" id="build-btn">
+                        Build My AI System 
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Workflow Animation Side -->
+<div class="relative h-[400px] hidden lg:flex items-center justify-center">
+<div class="absolute inset-0 bg-white/5 blur-[100px] rounded-full opacity-20"></div>
+<div class="relative w-full max-w-md space-y-12">
+<!-- Node 1: Input -->
+<div class="flex items-center gap-6 group">
+<div class="node-pulse w-14 h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="edit_note">edit_note</span>
+</div>
+<div class="glass-panel px-6 py-4 rounded-2xl flex-1 border-white/10 group-hover:border-white/30 transition-colors">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Customer Input</p>
+<p class="text-xs text-white/60">Raw data &amp; requirements</p>
+</div>
+</div>
+<div class="ml-7 h-12 w-px relative overflow-hidden">
+<svg class="w-full h-full"><line class="workflow-line" stroke="rgba(255,255,255,0.3)" stroke-width="2" x1="0" x2="0" y1="0" y2="100%"></line></svg>
+</div>
+<!-- Node 2: AI Agent -->
+<div class="flex items-center gap-6 group translate-x-4">
+<div class="node-pulse w-14 h-14 rounded-xl bg-white border border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-black" data-icon="psychology">psychology</span>
+</div>
+<div class="glass-panel px-6 py-4 rounded-2xl flex-1 border-white/20 bg-white/10 group-hover:bg-white/20 transition-all">
+<p class="text-[10px] font-bold text-silver uppercase tracking-widest mb-1">AI Agent Processing</p>
+<p class="text-xs text-white">Advanced reasoning swarm</p>
+</div>
+</div>
+<div class="ml-7 h-12 w-px relative overflow-hidden">
+<svg class="w-full h-full"><line class="workflow-line" stroke="rgba(255,255,255,0.3)" stroke-width="2" x1="0" x2="0" y1="0" y2="100%"></line></svg>
+</div>
+<!-- Node 3: Output -->
+<div class="flex items-center gap-6 group">
+<div class="node-pulse w-14 h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="glass-panel px-6 py-4 rounded-2xl flex-1 border-white/10 group-hover:border-white/30 transition-colors">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Automated Systems</p>
+<p class="text-xs text-white/60">CRM • Email • WhatsApp • Calendar</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transformation Section -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto scroll-reveal visible">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 rounded-[3rem] overflow-hidden border border-white/10">
+<div class="bg-surface p-12 lg:p-20 relative">
+<div class="flex justify-between items-start mb-12">
+<h3 class="text-2xl font-bold opacity-30">Old Manual Way</h3>
+<span class="px-3 py-1 rounded-full border border-white/5 text-[9px] font-bold uppercase tracking-widest opacity-40">Status Quo</span>
+</div>
+<ul class="space-y-6 opacity-30">
+<li class="flex items-center gap-4"><span class="">❌</span> Missed inbound calls</li>
+<li class="flex items-center gap-4"><span class="">❌</span> Response time measured in hours</li>
+<li class="flex items-center gap-4"><span class="">❌</span> Broken CRM synchronization</li>
+<li class="flex items-center gap-4"><span class="">❌</span> Employee burnout on admin</li>
+</ul>
+</div>
+<div class="bg-black p-12 lg:p-20 relative shadow-[inset_0_0_100px_rgba(255,255,255,0.05)]">
+<div class="flex justify-between items-start mb-12 relative z-10">
+<h3 class="text-2xl font-bold text-white">Automated Future</h3>
+<span class="px-3 py-1 rounded-full bg-white text-black text-[9px] font-bold uppercase tracking-widest">WiseX AI</span>
+</div>
+<ul class="space-y-6 relative z-10">
+<li class="flex items-center gap-4 font-semibold text-white"><span class="">✓</span> 24/7 Intelligent Reception</li>
+<li class="flex items-center gap-4 font-semibold text-white"><span class="">✓</span> Instant Sub-Second Response</li>
+<li class="flex items-center gap-4 font-semibold text-white"><span class="">✓</span> Seamless System Integration</li>
+<li class="flex items-center gap-4 font-semibold text-silver"><span class="">✓</span> Focus on High-Value Growth</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Founder Section -->
+<section class="py-40 bg-[#000000] scroll-reveal visible">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<!-- Image Area -->
+<div class="relative order-1 lg:order-1 float-animation">
+<div class="absolute -inset-20 bg-white/5 blur-[100px] rounded-full opacity-30"></div>
+<div class="relative founder-mask overflow-hidden max-w-[500px] mx-auto">
+<img alt="Piyush Singh - Founder of WiseX AI" class="w-full h-auto grayscale object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxW3k2xH0cjrQszOFtJy0SPDmfYzpqx8HrjddrDV4ua01wy6QXSl1XPbaaGk7Za-XLeyslzIwoly8Onr9Y-Lhga_OTZwVPfh5PKJRQF-O503BQIb0Mg0HZoilbEJmyIsV2_uDqU7mCKjR-jq0ky-XXLfn5o_v8kb2xE6EovNKUOFfkP_QETVhfHk37PwcH8s_b4Kb-TTY3pVUCtgm4Mf8Ife3enrl6a100f_R8u87uxf_v-h7oxRzCrP1UasNkn-rTAMNiugmM2_gy">
+</div>
+</div>
+<!-- Text Area -->
+<div class="space-y-8 order-2 lg:order-2"><div class="space-y-6">
+<div class="space-y-2">
+<p class="text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-[0.4em]">FOUNDER OF WISEX AI</p>
+<h1 class="text-5xl lg:text-7xl font-display font-bold text-white tracking-tight uppercase silver-gradient">PIYUSH SINGH</h1>
+<p class="text-on-surface-variant text-lg font-medium tracking-wide">Founder — WiseX AI</p>
+</div>
+<h2 class="font-display text-3xl lg:text-5xl font-bold leading-tight text-white">
+        Building AI Systems That <span class="silver-gradient">Work While You Sleep</span>
+</h2>
+<p class="text-on-surface-variant text-lg lg:text-xl leading-relaxed max-w-xl">
+        Helping businesses capture lost revenue, automate operations, and deploy intelligent AI employees.
+    </p>
+<div class="flex flex-wrap gap-4 pt-6">
+<a class="glass-panel px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest flex items-center gap-3 border-white/20 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all" href="https://linkedin.com/in/piyush-singh-b568a5326" target="_blank">
+            Connect on LinkedIn
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+</a>
+<a class="glass-panel px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest flex items-center gap-3 border-white/10 hover:bg-white/5 transition-all" href="https://calendly.com/contactpiyushsingh/free-ai-audit-meeting" target="_blank">
+            Book Free AI Audit
+        </a>
+</div>
+</div></div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-40 px-margin-desktop relative overflow-hidden text-center bg-black">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)]"></div>
+<div class="max-w-4xl mx-auto relative z-10 scroll-reveal visible">
+<h2 class="font-display text-5xl md:text-8xl font-bold leading-tight mb-10">Protect Your <br><span class="silver-gradient">Revenue Now.</span></h2>
+<div class="flex flex-col items-center gap-10">
+<a class="btn-silver px-16 py-5 rounded-full font-bold text-xl shadow-[0_0_50px_rgba(255,255,255,0.15)]" href="https://calendly.com/contactpiyushsingh/free-ai-audit-meeting" target="_blank">
+                    Book Free AI Audit
+                </a>
+<div class="flex flex-wrap justify-center gap-8 text-[12px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+<a class="hover:text-white transition-colors flex items-center gap-2" href="mailto:contact.piyush.ai@gmail.com">
+<span class="material-symbols-outlined text-base" data-icon="mail">mail</span> Email Us
+                    </a>
+<a class="hover:text-white transition-colors flex items-center gap-2" href="https://linkedin.com/in/piyush-singh-b568a5326" target="_blank">
+<span class="material-symbols-outlined text-base" data-icon="link">link</span> LinkedIn
+                    </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-black py-20 border-t border-white/5">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col items-center gap-10 text-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 relative rounded-full overflow-hidden">
+<img alt="WiseX AI Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTWBPvkLxnRYR09kjuoq3wnnhPhraUTni4t7jjbcleHvwRPAi5RPi6K5p4eHuVQAhsLZac4OTFY7dF50P7wtO3BHXEKxFm29tN1DDq08zP5KKp5pxD_E1nndiqmLdhsVVnr_FyzQUCegH4n_46vqqfmLfufAkMNnHy5zZR5vYlYcHhcUW8Xnzne1MEbKmuE-kgxe9UwVV97YlO6y_Iu106g96EmLnbQqTP0jcq6PiTJk1WpEwi_6PawtLQpMdaSvbzUanMNAsu8Gr">
+</div>
+<span class="font-display text-2xl font-bold text-primary tracking-tight">Wise<span class="text-3xl x-gradient">X</span> AI</span>
+</div>
+<p class="text-on-surface-variant text-sm max-w-md leading-relaxed">
+                The enterprise automation layer for high-performance businesses. Engineering autonomous futures since 2024.
+            </p>
+<div class="flex gap-10 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant border-y border-white/5 py-6 w-full justify-center">
+<a class="hover:text-white" href="#">Privacy Policy</a>
+<a class="hover:text-white" href="#">Terms of Service</a>
+<a class="hover:text-white lowercase underline" href="mailto:contact.piyush.ai@gmail.com">contact.piyush.ai@gmail.com</a>
+</div>
+<p class="text-[10px] text-on-surface-variant opacity-30">© 2024 WiseX AI. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+    // Particle background
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'floating-particle';
+        const size = Math.random() * 1.5 + 0.5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}vw`;
+        particle.style.setProperty('--duration', `${Math.random() * 25 + 15}s`);
+        particle.style.animationDelay = `${Math.random() * 10}s`;
+        particlesContainer.appendChild(particle);
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // Revenue Leak Calculator Logic
+    const oppsSlider = document.getElementById('opps-slider');
+    const valueSlider = document.getElementById('value-slider');
+    const oppsVal = document.getElementById('opps-val');
+    const valueVal = document.getElementById('value-val');
+    const leakTotal = document.getElementById('leak-total');
+
+    if(oppsSlider && valueSlider) {
+        function updateCalculator() {
+            const opps = parseInt(oppsSlider.value);
+            const value = parseInt(valueSlider.value);
+            const total = opps * value;
+            
+            oppsVal.textContent = opps >= 10000 ? '10,000+' : opps.toLocaleString();
+            valueVal.textContent = '$' + (value >= 10000 ? '10,000+' : value.toLocaleString());
+            
+            const currentVal = parseInt(leakTotal.textContent.replace(/[^0-9]/g, '')) || 0;
+            animateNumber(currentVal, total, leakTotal);
+        }
+
+        function animateNumber(start, end, element) {
+            const duration = 500;
+            const startTime = performance.now();
+            
+            function step(currentTime) {
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = '$' + value.toLocaleString();
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        oppsSlider.addEventListener('input', updateCalculator);
+        valueSlider.addEventListener('input', updateCalculator);
+        updateCalculator();
+    }
+
+    // Custom Build Logic
+    const customRequest = document.getElementById('custom-request');
+    const buildBtn = document.getElementById('build-btn');
+    if (buildBtn && customRequest) {
+        buildBtn.addEventListener('click', () => {
+            const userInput = customRequest.value.trim() || "[No input provided]";
+            const subject = "Custom AI Automation Request";
+            const body = `Hi WiseX AI,\n\nI want to build an AI automation system for my business.\n\nMy requirement: ${userInput}\n\nPlease analyze my workflow and suggest the best AI solution.`;
+            window.location.href = `mailto:contact.piyush.ai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    }
+</script>
+
+
+
+
+</body></html>
